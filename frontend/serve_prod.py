@@ -182,8 +182,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         parts = urlsplit(path)
         rel = unquote(parts.path)
         rel = posixpath.normpath(rel).lstrip("/")
-        full = os.path.normpath(os.path.join(DIRECTORY, rel))
-        if not full.startswith(os.path.normpath(DIRECTORY)):
+        base = os.path.normpath(DIRECTORY)
+        full = os.path.normpath(os.path.join(base, rel))
+        if os.path.commonpath([full, base]) != base:
             return None
         return full
 
