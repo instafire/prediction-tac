@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint src/App.tsx src/main.tsx src/vite-env.d.ts",
+    "lint": "oxlint src",
     "preview": "vite preview"
   },
   "dependencies": {
